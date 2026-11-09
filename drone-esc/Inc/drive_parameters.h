@@ -44,7 +44,7 @@
 
 /* State observer constants */
 #define CORD_GAIN1                          -22869
-#define CORD_GAIN2                          17898
+#define CORD_GAIN2                          8949
 #define CORD_FIFO_DEPTH_DPP                 64 /*!< Depth of the FIFO used to average  mechanical speed in dpp format */
 #define CORD_FIFO_DEPTH_DPP_LOG             LOG2((64))
 #define CORD_FIFO_DEPTH_UNIT                64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
@@ -77,11 +77,11 @@
 #define PID_FLUX_KD_DEFAULT                 100
 
 /* Torque/Flux control loop gains dividers*/
-#define TF_KPDIV                            2048
-#define TF_KIDIV                            16384
+#define TF_KPDIV                            4096
+#define TF_KIDIV                            32768
 #define TF_KDDIV                            8192
-#define TF_KPDIV_LOG                        LOG2((2048))
-#define TF_KIDIV_LOG                        LOG2((16384))
+#define TF_KPDIV_LOG                        LOG2((4096))
+#define TF_KIDIV_LOG                        LOG2((32768))
 #define TF_KDDIV_LOG                        LOG2((8192))
 #define TFDIFFERENTIAL_TERM_ENABLING        DISABLE
 
@@ -93,11 +93,11 @@
 #define SPEED_LOOP_FREQUENCY_HZ             (uint16_t)1000 /*!<Execution rate of speed regulation loop (Hz) */
 
 /* Speed PID parameter dividers */
-#define SP_KPDIV                            1024
-#define SP_KIDIV                            16384
+#define SP_KPDIV                            512
+#define SP_KIDIV                            8192
 #define SP_KDDIV                            16
-#define SP_KPDIV_LOG                        LOG2((1024))
-#define SP_KIDIV_LOG                        LOG2((16384))
+#define SP_KPDIV_LOG                        LOG2((512))
+#define SP_KIDIV_LOG                        LOG2((8192))
 #define SP_KDDIV_LOG                        LOG2((16))
 
 /* USER CODE BEGIN PID_SPEED_INTEGRAL_INIT_DIV */
@@ -203,7 +203,7 @@
 
 /* State observer constants */
 #define CORD_GAIN12                         -22869
-#define CORD_GAIN22                         17898
+#define CORD_GAIN22                         8949
 #define CORD_FIFO_DEPTH_DPP2                64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
 #define CORD_FIFO_DEPTH_DPP_LOG2            LOG2((64))
 #define CORD_FIFO_DEPTH_UNIT2               64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
@@ -240,11 +240,11 @@
 #define PID_FLUX_KD_DEFAULT2                100
 
 /* Torque/Flux control loop gains dividers*/
-#define TF_KPDIV2                           2048
-#define TF_KIDIV2                           16384
+#define TF_KPDIV2                           4096
+#define TF_KIDIV2                           32768
 #define TF_KDDIV2                           8192
-#define TF_KPDIV_LOG2                       LOG2((2048))
-#define TF_KIDIV_LOG2                       LOG2((16384))
+#define TF_KPDIV_LOG2                       LOG2((4096))
+#define TF_KIDIV_LOG2                       LOG2((32768))
 #define TF_KDDIV_LOG2                       LOG2((8192))
 
 #define TFDIFFERENTIAL_TERM_ENABLING2       DISABLE
@@ -255,11 +255,11 @@
 #define PID_SPEED_KD_DEFAULT2               0/(SPEED_UNIT/10) /* Workbench compute the gain for 01Hz unit */
 
 /* Speed PID parameter dividers */
-#define SP_KPDIV2                           1024
-#define SP_KIDIV2                           16384
+#define SP_KPDIV2                           512
+#define SP_KIDIV2                           8192
 #define SP_KDDIV2                           16
-#define SP_KPDIV_LOG2                       LOG2((1024))
-#define SP_KIDIV_LOG2                       LOG2((16384))
+#define SP_KPDIV_LOG2                       LOG2((512))
+#define SP_KIDIV_LOG2                       LOG2((8192))
 #define SP_KDDIV_LOG2                       LOG2((16))
 
 /* USER CODE BEGIN PID_SPEED_INTEGRAL_INIT_DIV2 */

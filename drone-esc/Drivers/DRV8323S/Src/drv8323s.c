@@ -24,6 +24,12 @@ volatile GATE_StatusTypeDef Gate2_Status = GATE_FAULTY;
 uint8_t Gate_SPI_SingleBuf_RX[4];  // Receive buffer for single register (DRV8323S uses 16bit words)
 uint8_t Gate_SPI_SingleBuf_TX[4];	// Write buffer for single register
 
+volatile uint8_t Gate1_Command_Enable = 0;
+volatile uint8_t Gate2_Command_Enable = 0;
+
+volatile uint8_t Gate1_FaultPending = 0;
+volatile uint8_t Gate2_FaultPending = 0;
+
 uint16_t _Gate_ReadRegisterBlocking(uint8_t gate_driver, uint8_t reg){
 	/* Read singular register (blocking)*/
 	uint16_t frame = GATE_READ | (reg << 11);
@@ -76,7 +82,7 @@ void _Gate_WriteRegisterBlocking(uint8_t gate_driver, uint8_t reg, uint16_t data
 		HAL_GPIO_WritePin(NSCS_2_GPIO_Port, NSCS_2_Pin, GPIO_PIN_SET);
 }
 
-void Gate_Test(){
+void _Gate1_Test(){
 	/* Check the HS register's default value */
 	switch(_Gate_ReadRegisterBlocking(GATE_1,GATE_HS)) {
 		case GATE_HS_DEFAULT:
@@ -86,6 +92,8 @@ void Gate_Test(){
 			Gate1_Status = GATE_FAULTY;
 			break;
 	}
+}
+void _Gate2_Test(){
 	switch(_Gate_ReadRegisterBlocking(GATE_2,GATE_HS)) {
 		case GATE_HS_DEFAULT:
 			Gate2_Status = GATE_OPERATIONAL;
@@ -113,4 +121,123 @@ void _Gate2_Init(){
 void Gate_Init(){
 	_Gate1_Init();
 	_Gate2_Init();
+}
+
+void Gate1_Acknowledge(){
+	Gate1_FaultPending = 0;
+
+	uint16_t fault_reg1 = _Gate_ReadRegisterBlocking(GATE_1,GATE_FAULT_1);
+	uint16_t fault_reg2 = _Gate_ReadRegisterBlocking(GATE_1,GATE_FAULT_2);
+
+	uint32_t fault = fault_reg1 << 11 | fault_reg2;
+
+	if(!(fault & GATE_FAULT)){
+		return; // All clear
+	} else {
+		if(fault & GATE_VDS_OCP){ // Overcurrent on MOSFET. At 0.45V on the 7mOhm MOSFET (from part datasheet) this exceeds 60A, far more than what the board is designed.
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_GDF){ // Catastrophic gate drive failure. Shut off immediately
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_OTSD){ // Overtemperature fault. This triggers at 150-180C and flight cannot be sustained in this state.
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HA){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LA){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HB){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LB){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HC){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LC){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else if(fault & GATE_CPUV){
+			Gate1_Disable();
+			Gate1_Status = GATE_FAULTY;
+		} else { // Other faults do not need immediate shutdown.
+			_Gate1_ClearFault();
+		}
+	}
+}
+
+void Gate2_Acknowledge(){
+	Gate2_FaultPending = 0;
+	uint16_t fault_reg1 = _Gate_ReadRegisterBlocking(GATE_2,GATE_FAULT_1);
+	uint16_t fault_reg2 = _Gate_ReadRegisterBlocking(GATE_2,GATE_FAULT_2);
+
+	uint32_t fault = fault_reg1 << 11 | fault_reg2;
+
+	if(!(fault & GATE_FAULT)){
+		return; // All clear
+	} else {
+		if(fault & GATE_VDS_OCP){ // Overcurrent on MOSFET. At 0.45V on the 7mOhm MOSFET (from part datasheet) this exceeds 60A, far more than what the board is designed.
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_GDF){ // Catastrophic gate drive failure. Shut off immediately
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_OTSD){ // Overtemperature fault. This triggers at 150-180C and flight cannot be sustained in this state.
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HA){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LA){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HB){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LB){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_HC){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_VGS_LC){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else if(fault & GATE_CPUV){
+			Gate2_Disable();
+			Gate2_Status = GATE_FAULTY;
+		} else { // Other faults do not need immediate shutdown.
+			_Gate2_ClearFault();
+		}
+	}
+}
+
+void Gate1_Power(){
+	Gate1_Enable();
+	HAL_Delay(2);
+	_Gate1_Test();
+	if(Gate1_Status == GATE_OPERATIONAL){
+		_Gate1_Init();
+	}
+}
+
+void Gate2_Power(){
+	Gate2_Enable();
+	HAL_Delay(2);
+	_Gate2_Test();
+	if(Gate2_Status == GATE_OPERATIONAL){
+		_Gate2_Init();
+	}
+}
+
+void _Gate1_ClearFault(){
+	_Gate_WriteRegisterBlocking(GATE_1,GATE_CONTROL,GATE_CONTROL_SETTING|GATE_CONTROL_CLRFLT);
+}
+
+void _Gate2_ClearFault(){
+	_Gate_WriteRegisterBlocking(GATE_2,GATE_CONTROL,GATE_CONTROL_SETTING|GATE_CONTROL_CLRFLT);
 }
