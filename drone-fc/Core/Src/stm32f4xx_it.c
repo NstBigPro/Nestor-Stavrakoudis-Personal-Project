@@ -94,7 +94,10 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
-
+	TIM1->CCR1 = 1000;
+	TIM1->CCR2 = 1000;
+	TIM1->CCR3 = 1000;
+	TIM1->CCR4 = 1000;
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
   {

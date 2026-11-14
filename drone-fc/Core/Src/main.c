@@ -64,11 +64,11 @@ typedef struct {
 /* PID values follow, these are just placeholders and must be experimentally tested*/
 #define PITCH_P	1.5f		// Proportional term of the pitch PID loop.
 #define PITCH_I	0.001f		// Integral term of the pitch PID loop.
-#define PITCH_D	200.0f		// Derivative term of the pitch PID loop.
+#define PITCH_D	0.1f		// Derivative term of the pitch PID loop.
 
 #define ROLL_P	1.5f		// Proportional term of the roll PID loop.
 #define ROLL_I	0.001f		// Integral term of the roll PID loop.
-#define ROLL_D	200.0f		// Derivative term of the roll PID loop.
+#define ROLL_D	0.1f		// Derivative term of the roll PID loop.
 
 #define YAW_P	0.7f				// Proportianal term of the yaw PID loop.
 #define YAW_I	0.005f			// Integral term of the yaw PID loop.
@@ -222,25 +222,25 @@ void IMU_TxRxCpltCallback(){
 				if(pitch_error_i>PID_I_LIMIT) pitch_error_i=PID_I_LIMIT;
 				if(pitch_error_i<-PID_I_LIMIT) pitch_error_i=-PID_I_LIMIT;
 
-				yaw_error_i += Radio_Scaled.yaw-IMU_Data.G_Z;
+				yaw_error_i += Radio_Scaled.yaw+IMU_Data.G_Z;
 				yaw_error_i *= ((!Radio_Scaled.armed ||
 						Radio_Scaled.throttle < THROTTLE_I_THRESHOLD)?0:1);
 				if(yaw_error_i>PID_I_LIMIT) yaw_error_i=PID_I_LIMIT;
 				if(yaw_error_i<-PID_I_LIMIT) yaw_error_i=-PID_I_LIMIT;
 
 				error.roll = ROLL_P * (Radio_Scaled.roll - attitude.roll) +
-						ROLL_I * roll_error_i +
-						ROLL_D * ((Radio_Scaled.roll - attitude.roll) - error_old.roll);	// PID loop for roll
+						ROLL_I * roll_error_i -
+						ROLL_D * IMU_Data.G_X;	// PID loop for roll
 				if(error.roll>PID_OUT_LIMIT) error.roll = PID_OUT_LIMIT;
 				if(error.roll<-PID_OUT_LIMIT) error.roll = -PID_OUT_LIMIT;
 
 				error.pitch = PITCH_P * (Radio_Scaled.pitch - attitude.pitch) +
-						PITCH_I * pitch_error_i +
-						PITCH_D * ((Radio_Scaled.pitch - attitude.pitch) - error_old.pitch);	// PID loop for pitch
+						PITCH_I * pitch_error_i -
+						PITCH_D * IMU_Data.G_Y;	// PID loop for pitch
 				if(error.pitch>PID_OUT_LIMIT) error.pitch = PID_OUT_LIMIT;
 				if(error.pitch<-PID_OUT_LIMIT) error.pitch = -PID_OUT_LIMIT;
 
-				error.yaw = YAW_P * (Radio_Scaled.yaw - IMU_Data.G_Z) +
+				error.yaw = YAW_P * (Radio_Scaled.yaw + IMU_Data.G_Z) +
 						YAW_I * yaw_error_i;	// PID loop for yaw
 				if(error.yaw>PID_OUT_LIMIT) error.yaw = PID_OUT_LIMIT;
 				if(error.yaw<-PID_OUT_LIMIT) error.yaw = -PID_OUT_LIMIT;
@@ -274,15 +274,15 @@ void IMU_TxRxCpltCallback(){
 							arm_switch_seen_low = 0;
 			}
 			/* Motor mixer */
-			Motor_PWM.FL = Radio_Scaled.throttle * 1000 + error.roll - error.pitch - error.yaw;	// PID loop is maxing out on 400 (160 for yaw) so we multiply throttle by 1000 (arbitrarily)
-			Motor_PWM.FR = Radio_Scaled.throttle * 1000 - error.roll - error.pitch + error.yaw;
-			Motor_PWM.BL = Radio_Scaled.throttle * 1000 + error.roll + error.pitch + error.yaw;
-			Motor_PWM.BR = Radio_Scaled.throttle * 1000 - error.roll + error.pitch - error.yaw;
+			Motor_PWM.FL = Radio_Scaled.throttle * 900 + error.roll - error.pitch - error.yaw;	// PID loop is maxing out on 400 (160 for yaw) so we multiply throttle by 1000 (arbitrarily)
+			Motor_PWM.FR = Radio_Scaled.throttle * 900 - error.roll - error.pitch + error.yaw;
+			Motor_PWM.BL = Radio_Scaled.throttle * 900 + error.roll + error.pitch + error.yaw;
+			Motor_PWM.BR = Radio_Scaled.throttle * 900 - error.roll + error.pitch - error.yaw;
 
-			if(Motor_PWM.FL > 1000) Motor_PWM.FL = 1000;
-			if(Motor_PWM.FR > 1000) Motor_PWM.FR = 1000;
-			if(Motor_PWM.BL > 1000) Motor_PWM.BL = 1000;
-			if(Motor_PWM.BR > 1000) Motor_PWM.BR = 1000;
+			if(Motor_PWM.FL > 900) Motor_PWM.FL = 900;
+			if(Motor_PWM.FR > 900) Motor_PWM.FR = 900;
+			if(Motor_PWM.BL > 900) Motor_PWM.BL = 900;
+			if(Motor_PWM.BR > 900) Motor_PWM.BR = 900;
 
 			if(Motor_PWM.FL < 0) Motor_PWM.FL = 0;
 			if(Motor_PWM.FR < 0) Motor_PWM.FR = 0;
@@ -294,17 +294,20 @@ void IMU_TxRxCpltCallback(){
 			if(HAL_GetTick() - Radio_Timestamp >= RADIO_TIMEOUT)
 				Radio_Scaled.armed = 0;
 
+
+
+			Motor_PWM.FL+=1100; // Output should be period in us, 1100-2000 (1000-1100 is reserved for disarmed)
+			Motor_PWM.FR+=1100;
+			Motor_PWM.BL+=1100;
+			Motor_PWM.BR+=1100;
+
 			if(!Radio_Scaled.armed || Radio_Scaled.kill || !IMU_Calibrated) { // Unless properly calibrated and armed stop the motors
-				Motor_PWM.FL = 0;
-				Motor_PWM.FR = 0;
-				Motor_PWM.BL = 0;
-				Motor_PWM.BR = 0;
+				Motor_PWM.FL = 1000;
+				Motor_PWM.FR = 1000;
+				Motor_PWM.BL = 1000;
+				Motor_PWM.BR = 1000;
 			}
 
-			Motor_PWM.FL+=1000; // Output should be period in us, 1000-2000
-			Motor_PWM.FR+=1000;
-			Motor_PWM.BL+=1000;
-			Motor_PWM.BR+=1000;
 
 			__HAL_TIM_SET_COMPARE(MOTOR_TIMER,MOTOR_FL,Motor_PWM.FL);  // Write the CCR to set the PWM duty cycle
 			__HAL_TIM_SET_COMPARE(MOTOR_TIMER,MOTOR_FR,Motor_PWM.FR);
@@ -391,7 +394,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 			LED2_R_Toggle();	// Barometer inactive/dead
 		}
 	}
-	IWDG->KR = 0xAAAA;
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t EXTI_Pin){
@@ -479,6 +481,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+  	if (sensor_status == FATAL) IWDG->KR = 0xAAAA;
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -545,6 +548,10 @@ void Error_Handler(void)
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
+	TIM1->CCR1 = 1000;
+	TIM1->CCR2 = 1000;
+	TIM1->CCR3 = 1000;
+	TIM1->CCR4 = 1000;
   while (1)
   {
   }
