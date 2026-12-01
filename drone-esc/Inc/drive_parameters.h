@@ -38,13 +38,13 @@
 /****** State Observer + CORDIC ***/
 #define CORD_VARIANCE_THRESHOLD             25 /*!< Maxiumum accepted variance on speed estimates (percentage) */
 #define CORD_F1                             16384
-#define CORD_F2                             8192
+#define CORD_F2                             16384
 #define CORD_F1_LOG                         LOG2((16384))
-#define CORD_F2_LOG                         LOG2((8192))
+#define CORD_F2_LOG                         LOG2((16384))
 
 /* State observer constants */
-#define CORD_GAIN1                          -22869
-#define CORD_GAIN2                          8949
+#define CORD_GAIN1                          -21163
+#define CORD_GAIN2                          18693
 #define CORD_FIFO_DEPTH_DPP                 64 /*!< Depth of the FIFO used to average  mechanical speed in dpp format */
 #define CORD_FIFO_DEPTH_DPP_LOG             LOG2((64))
 #define CORD_FIFO_DEPTH_UNIT                64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
@@ -78,10 +78,10 @@
 
 /* Torque/Flux control loop gains dividers*/
 #define TF_KPDIV                            4096
-#define TF_KIDIV                            32768
+#define TF_KIDIV                            16384
 #define TF_KDDIV                            8192
 #define TF_KPDIV_LOG                        LOG2((4096))
-#define TF_KIDIV_LOG                        LOG2((32768))
+#define TF_KIDIV_LOG                        LOG2((16384))
 #define TF_KDDIV_LOG                        LOG2((8192))
 #define TFDIFFERENTIAL_TERM_ENABLING        DISABLE
 
@@ -133,29 +133,29 @@
 /******************************   START-UP PARAMETERS   **********************/
 
 /* Phase 1 */
-#define PHASE1_DURATION                     1000 /*milliseconds */
+#define PHASE1_DURATION                     200 /*milliseconds */
 #define PHASE1_FINAL_SPEED_UNIT             (0*SPEED_UNIT/U_RPM)
-#define PHASE1_FINAL_CURRENT_A              20
+#define PHASE1_FINAL_CURRENT_A              6
 
 /* Phase 2 */
-#define PHASE2_DURATION                     12000 /*milliseconds */
+#define PHASE2_DURATION                     400 /*milliseconds */
 #define PHASE2_FINAL_SPEED_UNIT             (6000*SPEED_UNIT/U_RPM)
-#define PHASE2_FINAL_CURRENT_A              20
+#define PHASE2_FINAL_CURRENT_A              6
 
 /* Phase 3 */
 #define PHASE3_DURATION                     0 /*milliseconds */
 #define PHASE3_FINAL_SPEED_UNIT             (6000*SPEED_UNIT/U_RPM)
-#define PHASE3_FINAL_CURRENT_A              20
+#define PHASE3_FINAL_CURRENT_A              6
 
 /* Phase 4 */
 #define PHASE4_DURATION                     0 /*milliseconds */
 #define PHASE4_FINAL_SPEED_UNIT             (6000*SPEED_UNIT/U_RPM)
-#define PHASE4_FINAL_CURRENT_A              20
+#define PHASE4_FINAL_CURRENT_A              6
 
 /* Phase 5 */
 #define PHASE5_DURATION                     0 /* milliseconds */
 #define PHASE5_FINAL_SPEED_UNIT             (6000*SPEED_UNIT/U_RPM)
-#define PHASE5_FINAL_CURRENT_A              20
+#define PHASE5_FINAL_CURRENT_A              6
 
 #define ENABLE_SL_ALGO_FROM_PHASE           2
 
@@ -163,7 +163,7 @@
 #define STARTING_ANGLE_DEG                  0  /*!< degrees [0...359] */
 
 /* Observer start-up output conditions  */
-#define OBS_MINIMUM_SPEED_RPM               5400
+#define OBS_MINIMUM_SPEED_RPM               4500
 #define NB_CONSECUTIVE_TESTS                2 /* corresponding to former
                                                  NB_CONSECUTIVE_TESTS / (TF_REGULATION_RATE / MEDIUM_FREQUENCY_TASK_RATE) */
 #define SPEED_BAND_UPPER_LIMIT              17 /*!< It expresses how much estimated speed can exceed forced stator electrical
@@ -197,13 +197,13 @@
 /****** State Observer + CORDIC ***/
 #define CORD_VARIANCE_THRESHOLD2            25 /*!< Maxiumum accepted variance on speed estimates (percentage) */
 #define CORD_F12                            16384
-#define CORD_F22                            8192
+#define CORD_F22                            16384
 #define CORD_F1_LOG2                        LOG2((16384))
-#define CORD_F2_LOG2                        LOG2((8192))
+#define CORD_F2_LOG2                        LOG2((16384))
 
 /* State observer constants */
-#define CORD_GAIN12                         -22869
-#define CORD_GAIN22                         8949
+#define CORD_GAIN12                         -21163
+#define CORD_GAIN22                         18693
 #define CORD_FIFO_DEPTH_DPP2                64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
 #define CORD_FIFO_DEPTH_DPP_LOG2            LOG2((64))
 #define CORD_FIFO_DEPTH_UNIT2               64 /*!< Depth of the FIFO used to average mechanical speed in dpp format */
@@ -241,10 +241,10 @@
 
 /* Torque/Flux control loop gains dividers*/
 #define TF_KPDIV2                           4096
-#define TF_KIDIV2                           32768
+#define TF_KIDIV2                           16384
 #define TF_KDDIV2                           8192
 #define TF_KPDIV_LOG2                       LOG2((4096))
-#define TF_KIDIV_LOG2                       LOG2((32768))
+#define TF_KIDIV_LOG2                       LOG2((16384))
 #define TF_KDDIV_LOG2                       LOG2((8192))
 
 #define TFDIFFERENTIAL_TERM_ENABLING2       DISABLE
@@ -299,29 +299,29 @@
 /* being Av the voltage gain between Rshunt and A/D input */
 
 /* Phase 1 */
-#define PHASE1_DURATION2                    1000 /* milliseconds */
+#define PHASE1_DURATION2                    200 /* milliseconds */
 #define PHASE1_FINAL_SPEED_UNIT2            (0*SPEED_UNIT/U_RPM) /* rpm */
-#define PHASE1_FINAL_CURRENT2_A             20
+#define PHASE1_FINAL_CURRENT2_A             6
 
 /* Phase 2 */
-#define PHASE2_DURATION2                    12000 /* milliseconds */
+#define PHASE2_DURATION2                    400 /* milliseconds */
 #define PHASE2_FINAL_SPEED_UNIT2            (6000*SPEED_UNIT/U_RPM) /* rpm */
-#define PHASE2_FINAL_CURRENT2_A             20
+#define PHASE2_FINAL_CURRENT2_A             6
 
 /* Phase 3 */
 #define PHASE3_DURATION2                    0 /* milliseconds */
 #define PHASE3_FINAL_SPEED_UNIT2            (6000*SPEED_UNIT/U_RPM) /* rpm */
-#define PHASE3_FINAL_CURRENT2_A             20
+#define PHASE3_FINAL_CURRENT2_A             6
 
 /* Phase 4 */
 #define PHASE4_DURATION2                    0 /* milliseconds */
 #define PHASE4_FINAL_SPEED_UNIT2           (6000*SPEED_UNIT/U_RPM) /* rpm */
-#define PHASE4_FINAL_CURRENT2_A             20
+#define PHASE4_FINAL_CURRENT2_A             6
 
 /* Phase 5 */
 #define PHASE5_DURATION2                    0 /* milliseconds */
 #define PHASE5_FINAL_SPEED_UNIT2            (6000*SPEED_UNIT/U_RPM) /* rpm */
-#define PHASE5_FINAL_CURRENT2_A             20
+#define PHASE5_FINAL_CURRENT2_A             6
 
 #define ENABLE_SL_ALGO_FROM_PHASE2          2
 
@@ -329,7 +329,7 @@
 #define STARTING_ANGLE_DEG2                 0 /*!< degrees [0...359] */
 
 /* Observer start-up output conditions  */
-#define OBS_MINIMUM_SPEED_RPM2              5400
+#define OBS_MINIMUM_SPEED_RPM2              4500
 #define NB_CONSECUTIVE_TESTS2               2 /* corresponding to former  NB_CONSECUTIVE_TESTS / (TF_REGULATION_RATE / MEDIUM_FREQUENCY_TASK_RATE) */
 #define SPEED_BAND_UPPER_LIMIT2             17 /*!< It expresses how much estimated speed  can exceed forced stator electrical
                                                  without being considered wrong. In 1/16  of forced speed */

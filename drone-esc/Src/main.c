@@ -158,11 +158,11 @@ int main(void)
   MX_CORDIC_Init();
   MX_TIM1_Init();
   MX_TIM8_Init();
-  MX_MotorControl_Init();
   MX_I2C1_Init();
   MX_SPI1_Init();
   MX_TIM2_Init();
   MX_IWDG_Init();
+  MX_MotorControl_Init();
 
   /* Initialize interrupts */
   MX_NVIC_Init();
@@ -186,7 +186,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-  	if(Gate1_Command_Enable){
+   	if(Gate1_Command_Enable){
   		Gate1_Power();
   		Gate1_Command_Enable = 0;
   	}

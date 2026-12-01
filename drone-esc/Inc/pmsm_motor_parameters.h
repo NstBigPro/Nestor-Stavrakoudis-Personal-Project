@@ -30,7 +30,7 @@
 /***************** MOTOR ELECTRICAL PARAMETERS  ******************************/
 #define POLE_PAIR_NUM           7 /* Number of motor pole pairs */
 #define RS                      0.05 /* Stator resistance , ohm*/
-#define LS                      0.000012 /* Stator inductance, H
+#define LS                      0.000006 /* Stator inductance, H
                                                  For I-PMSM it is equal to Lq */
 
 /* When using Id = 0, NOMINAL_CURRENT is utilized to saturate the output of the
@@ -70,7 +70,7 @@
 /***************** MOTOR ELECTRICAL PARAMETERS  ******************************/
 #define POLE_PAIR_NUM2          7 /* Number of motor pole pairs */
 #define RS2                     0.05 /* Stator resistance , ohm*/
-#define LS2                     0.000012 /* Stator inductance, H
+#define LS2                     0.000006 /* Stator inductance, H
                                                  For I-PMSM it is equal to Lq */
 
 /* When using Id = 0, NOMINAL_CURRENT is utilized to saturate the output of the

@@ -88,8 +88,8 @@ typedef struct {
 #define EXTREME_STATE_ANGLE			70	// Extreme state angle threshold
 
 #define MOTOR_TIMER		&htim1
-#define MOTOR_FL				TIM_CHANNEL_1
-#define MOTOR_FR				TIM_CHANNEL_2
+#define MOTOR_FL				TIM_CHANNEL_2
+#define MOTOR_FR				TIM_CHANNEL_1
 #define MOTOR_BL				TIM_CHANNEL_3
 #define MOTOR_BR				TIM_CHANNEL_4
 /* USER CODE END PD */
@@ -390,8 +390,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 				LED2_G_On();			// GPS position data coming in
 			else
 				LED2_G_Off();			// GPS inactive/dead
-			LED1_R_Off();				// IMU operational
-			LED2_R_Toggle();	// Barometer inactive/dead
+			LED1_R_Off();
+			LED2_R_Toggle();
+		} else if (sensor_status == AUTONOMOUS) {
+			LED1_G_On();
+			LED1_R_Off();
+			LED2_G_On();
+			LED2_R_Off();
 		}
 	}
 }
@@ -465,11 +470,16 @@ int main(void)
   LED_Test_Sequence();
 
   IMU_Test();		// Test the IMU
+  ALT_Test();
   if(IMU_Status == IMU_FAULTY){
   	sensor_status = FATAL;
   } else {
   	sensor_status = MANUAL_ONLY;
   	IMU_Init();
+  }
+  if(sensor_status == MANUAL_ONLY && ALT_Status == ALT_OPERATIONAL){
+  	sensor_status = AUTONOMOUS;
+  	ALT_Init();
   }
 
   GPS_Init();
@@ -536,7 +546,12 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart){
+        if(huart == RADIO_INTERFACE){
+                Radio_Read_Pos = 0;
+                Radio_Init();
+        }
+}
 /* USER CODE END 4 */
 
 /**

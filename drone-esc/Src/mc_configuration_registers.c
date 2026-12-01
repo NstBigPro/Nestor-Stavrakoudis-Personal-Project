@@ -54,8 +54,8 @@ static const MotorConfig_reg_t M1_MotorConfig_reg =
   .polePairs  = 7,
   .ratedFlux  = 0.2,
   .rs         = 0.05,
-  .ls         = 0.000012*1.000,
-  .ld         = 0.000012,
+  .ls         = 0.000006*1.000,
+  .ld         = 0.000006,
   .maxCurrent = 20,
   .name = "FlyfishRC Flash 1804 350"
 };
@@ -80,8 +80,8 @@ static const MotorConfig_reg_t M2_MotorConfig_reg =
   .polePairs  = 7,
   .ratedFlux  = 0.2,
   .rs         = 0.05,
-  .ls         = 0.000012*1.000,
-  .ld         = 0.000012,
+  .ls         = 0.000006*1.000,
+  .ld         = 0.000006,
   .maxCurrent = 20,
   .name       = "FlyfishRC Flash 1804 350"
 };

@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file           : ep1.c
-  * @brief          : Header file for the LSM6DSV32X accelerometer/gyroscope
+  * @brief          : Driver file for the Happymodel EP1 ELRS receiver
   * @author					: Nestor Stavrakoudis
   ******************************************************************************
   * Contains driver functions for the CRSF ELRS parser for the Happymodel EP1 receiver.
@@ -65,7 +65,7 @@ void _Radio_Parse_RCChannelsPacked(void){
 
 
 	uint8_t crc_calculated = 0;
-  for (int sentence_pos = 2; sentence_pos < Radio_Sentence_Length-1; sentence_pos++) { // Calculate the crc_calculated8 checksum
+  for (uint16_t sentence_pos = 2; sentence_pos < Radio_Sentence_Length-1; sentence_pos++) { // Calculate the crc_calculated8 checksum
       crc_calculated ^= Radio_Sentence[sentence_pos];
       for (int i = 0; i < 8; i++)
           crc_calculated = (crc_calculated & 0x80) ? (crc_calculated << 1) ^ 0xD5 : (crc_calculated << 1);

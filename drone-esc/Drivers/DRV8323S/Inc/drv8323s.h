@@ -59,7 +59,7 @@ enum {
 #define GATE_HS_SETTING			0x344		// 120mA source/240mA sink (we drop from the defaults since 1A/2A is too aggressive for this MOSFET)
 #define GATE_LS_SETTING			0x544		// Same as above. 1us TDRIVE and CBC mode. In case of a serious fault we cut off power in software.
 #define GATE_OCP_SETTING			0x253		// 200ns dead time, retry mode, at 0.26V VDS level (trips at VDS level / MOSFET resistance, around 37 amps for this MOSFET when cold)
-#define GATE_CSA_SETTING			0x2C3		// 40V/V gain, bidirecitonal mode
+#define GATE_CSA_SETTING			0x283		// 20V/V gain, bidirectonal mode
 
 #define GATE_HS_DEFAULT			0x3FF		// Since the chip lacks a WHOAMI register we will use the HS register to check operation
 

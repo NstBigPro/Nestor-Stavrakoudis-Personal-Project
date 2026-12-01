@@ -1,22 +1,11 @@
 {
-  "version": 16,
+  "version": 8,
   "algorithm": "FOC",
   "description": "",
   "workBenchVersion": "6.4.2",
   "workBenchVersionFileCreation": "6.4.2",
   "hardwares": {
     "type": "INVERTER",
-    "inverter": {
-      "hardwareFamily": "INVERTER",
-      "id": "user.drone-esc-1",
-      "label": "drone-esc-1",
-      "description": "",
-      "compatibility": [
-        "FOC"
-      ],
-      "descVersion": 4,
-      "contentVersion": "1.0"
-    },
     "control": {
       "hardwareFamily": "CONTROL",
       "mcu": {
@@ -36,292 +25,6 @@
       "description": "",
       "link": ""
     },
-    "power": [
-      {
-        "motorDrives": [
-          {
-            "name": "M1",
-            "maxRatedVoltage": 20,
-            "minRatedVoltage": 6,
-            "maxRatedCurrent": 41,
-            "resistorOffset": 0,
-            "features": [
-              {
-                "type": "CurrentSensing",
-                "name": "CurrentSensing",
-                "hwVariants": [
-                  {
-                    "type": "ThreeShunt_AmplifiedCurrents",
-                    "signals": {
-                      "CURRENT_AMPL_U": [
-                        {
-                          "name": "PA0",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "CURRENT_AMPL_V": [
-                        {
-                          "name": "PA1",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "CURRENT_AMPL_W": [
-                        {
-                          "name": "PA2",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "shuntResistor": 0.001,
-                    "amplifyingNetworkImax": 41.25,
-                    "amplifyingNetworkVm": 3.3,
-                    "amplifyingNetworkPrating": 2,
-                    "opAmpGain": 40,
-                    "offsetNetworkAttenuation": 0.0125,
-                    "polarizationOffset": 1.65,
-                    "cost": 0
-                  }
-                ],
-                "tRise": 2000
-              },
-              {
-                "type": "PhaseVoltageGeneration",
-                "name": "PhaseVoltageGeneration",
-                "hwVariants": [
-                  {
-                    "type": "DrivingHighAndLowSides",
-                    "signals": {
-                      "PWM_CHU_H": [
-                        {
-                          "name": "PA8",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHV_H": [
-                        {
-                          "name": "PA9",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHW_H": [
-                        {
-                          "name": "PA10",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHU_L": [
-                        {
-                          "name": "PA11",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHV_L": [
-                        {
-                          "name": "PA12",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHW_L": [
-                        {
-                          "name": "PB15",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "deadTime": 200,
-                    "highSideSwitchesDrivingPolarity": "Active high",
-                    "lowSideSwitchesDrivingPolarity": "Active high",
-                    "cost": 0
-                  }
-                ],
-                "driverName": "DRV8323S",
-                "driverPN": "DRV8323SRTAR",
-                "tNoise": 1000,
-                "minDeadTime": 100,
-                "maxSwitchingFreq": 60
-              },
-              {
-                "type": "VBusSensing",
-                "name": "VBusSensing",
-                "hwVariants": [
-                  {
-                    "type": "VBusSensing",
-                    "signals": {
-                      "VBUS": [
-                        {
-                          "name": "PF0-OSC_IN",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "busVoltageDivider": 6.55737705,
-                    "busVoltageDividerR1": 100000,
-                    "busVoltageDividerR2": 18000,
-                    "cost": 0
-                  }
-                ],
-                "busVoltageDivider": 6.55737705
-              }
-            ]
-          },
-          {
-            "name": "M2",
-            "maxRatedVoltage": 20,
-            "minRatedVoltage": 6,
-            "maxRatedCurrent": 41,
-            "resistorOffset": 0,
-            "features": [
-              {
-                "type": "CurrentSensing",
-                "name": "CurrentSensing",
-                "hwVariants": [
-                  {
-                    "type": "ThreeShunt_AmplifiedCurrents",
-                    "signals": {
-                      "CURRENT_AMPL_U": [
-                        {
-                          "name": "PF1-OSC_OUT",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "CURRENT_AMPL_V": [
-                        {
-                          "name": "PB11",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "CURRENT_AMPL_W": [
-                        {
-                          "name": "PA4",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "shuntResistor": 0.001,
-                    "amplifyingNetworkImax": 41.25,
-                    "amplifyingNetworkVm": 3.3,
-                    "amplifyingNetworkPrating": 2,
-                    "opAmpGain": 40,
-                    "offsetNetworkAttenuation": 0.0125,
-                    "polarizationOffset": 1.65,
-                    "cost": 0
-                  }
-                ],
-                "tRise": 2000
-              },
-              {
-                "type": "PhaseVoltageGeneration",
-                "name": "PhaseVoltageGeneration",
-                "hwVariants": [
-                  {
-                    "type": "DrivingHighAndLowSides",
-                    "signals": {
-                      "PWM_CHU_H": [
-                        {
-                          "name": "PB6",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHV_H": [
-                        {
-                          "name": "PB8-BOOT0",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHW_H": [
-                        {
-                          "name": "PB9",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHU_L": [
-                        {
-                          "name": "PB3",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHV_L": [
-                        {
-                          "name": "PB4",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ],
-                      "PWM_CHW_L": [
-                        {
-                          "name": "PB5",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "deadTime": 200,
-                    "highSideSwitchesDrivingPolarity": "Active high",
-                    "lowSideSwitchesDrivingPolarity": "Active high",
-                    "cost": 0
-                  }
-                ],
-                "driverName": "DRV8323S",
-                "driverPN": "DRV8323SRTAR",
-                "tNoise": 1000,
-                "minDeadTime": 100,
-                "maxSwitchingFreq": 60
-              },
-              {
-                "type": "VBusSensing",
-                "name": "VBusSensing",
-                "hwVariants": [
-                  {
-                    "type": "VBusSensing",
-                    "signals": {
-                      "VBUS": [
-                        {
-                          "name": "PF0-OSC_IN",
-                          "help": {},
-                          "cost": 0
-                        }
-                      ]
-                    },
-                    "busVoltageDivider": 6.55737705,
-                    "busVoltageDividerR1": 100000,
-                    "busVoltageDividerR2": 18000,
-                    "cost": 0
-                  }
-                ],
-                "busVoltageDivider": 6.55737705
-              }
-            ]
-          }
-        ],
-        "hardwareFamily": "POWER",
-        "id": "drone-esc-1",
-        "compatibility": [
-          "FOC"
-        ],
-        "descVersion": 4,
-        "description": "",
-        "contentVersion": "1.0",
-        "label": "drone-esc-1",
-        "link": ""
-      }
-    ],
     "motor": [
       {
         "polePairs": 7,
@@ -824,6 +527,303 @@
       ],
       "info": [],
       "critical": []
+    },
+    "power": [
+      {
+        "motorDrives": [
+          {
+            "name": "M1",
+            "maxRatedVoltage": 20,
+            "minRatedVoltage": 6,
+            "maxRatedCurrent": 41,
+            "resistorOffset": 0,
+            "features": [
+              {
+                "type": "CurrentSensing",
+                "name": "CurrentSensing",
+                "hwVariants": [
+                  {
+                    "type": "ThreeShunt_AmplifiedCurrents",
+                    "signals": {
+                      "CURRENT_AMPL_U": [
+                        {
+                          "name": "PA0",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "CURRENT_AMPL_V": [
+                        {
+                          "name": "PA1",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "CURRENT_AMPL_W": [
+                        {
+                          "name": "PA2",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "shuntResistor": 0.001,
+                    "amplifyingNetworkImax": 41.25,
+                    "amplifyingNetworkVm": 3.3,
+                    "amplifyingNetworkPrating": 2,
+                    "opAmpGain": 40,
+                    "offsetNetworkAttenuation": 0.0125,
+                    "polarizationOffset": 1.65,
+                    "cost": 0
+                  }
+                ],
+                "tRise": 2000
+              },
+              {
+                "type": "PhaseVoltageGeneration",
+                "name": "PhaseVoltageGeneration",
+                "hwVariants": [
+                  {
+                    "type": "DrivingHighAndLowSides",
+                    "signals": {
+                      "PWM_CHU_H": [
+                        {
+                          "name": "PA8",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHV_H": [
+                        {
+                          "name": "PA9",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHW_H": [
+                        {
+                          "name": "PA10",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHU_L": [
+                        {
+                          "name": "PA11",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHV_L": [
+                        {
+                          "name": "PA12",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHW_L": [
+                        {
+                          "name": "PB15",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "deadTime": 200,
+                    "highSideSwitchesDrivingPolarity": "Active high",
+                    "lowSideSwitchesDrivingPolarity": "Active high",
+                    "cost": 0
+                  }
+                ],
+                "driverName": "DRV8323S",
+                "driverPN": "DRV8323SRTAR",
+                "tNoise": 1000,
+                "minDeadTime": 100,
+                "maxSwitchingFreq": 60
+              },
+              {
+                "type": "VBusSensing",
+                "name": "VBusSensing",
+                "hwVariants": [
+                  {
+                    "type": "VBusSensing",
+                    "signals": {
+                      "VBUS": [
+                        {
+                          "name": "PF0-OSC_IN",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "busVoltageDivider": 6.55737705,
+                    "busVoltageDividerR1": 100000,
+                    "busVoltageDividerR2": 18000,
+                    "cost": 0
+                  }
+                ],
+                "busVoltageDivider": 6.55737705
+              }
+            ]
+          },
+          {
+            "name": "M2",
+            "maxRatedVoltage": 20,
+            "minRatedVoltage": 6,
+            "maxRatedCurrent": 41,
+            "resistorOffset": 0,
+            "features": [
+              {
+                "type": "CurrentSensing",
+                "name": "CurrentSensing",
+                "hwVariants": [
+                  {
+                    "type": "ThreeShunt_AmplifiedCurrents",
+                    "signals": {
+                      "CURRENT_AMPL_U": [
+                        {
+                          "name": "PF1-OSC_OUT",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "CURRENT_AMPL_V": [
+                        {
+                          "name": "PB11",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "CURRENT_AMPL_W": [
+                        {
+                          "name": "PA4",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "shuntResistor": 0.001,
+                    "amplifyingNetworkImax": 41.25,
+                    "amplifyingNetworkVm": 3.3,
+                    "amplifyingNetworkPrating": 2,
+                    "opAmpGain": 40,
+                    "offsetNetworkAttenuation": 0.0125,
+                    "polarizationOffset": 1.65,
+                    "cost": 0
+                  }
+                ],
+                "tRise": 2000
+              },
+              {
+                "type": "PhaseVoltageGeneration",
+                "name": "PhaseVoltageGeneration",
+                "hwVariants": [
+                  {
+                    "type": "DrivingHighAndLowSides",
+                    "signals": {
+                      "PWM_CHU_H": [
+                        {
+                          "name": "PB6",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHV_H": [
+                        {
+                          "name": "PB8-BOOT0",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHW_H": [
+                        {
+                          "name": "PB9",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHU_L": [
+                        {
+                          "name": "PB3",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHV_L": [
+                        {
+                          "name": "PB4",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ],
+                      "PWM_CHW_L": [
+                        {
+                          "name": "PB5",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "deadTime": 200,
+                    "highSideSwitchesDrivingPolarity": "Active high",
+                    "lowSideSwitchesDrivingPolarity": "Active high",
+                    "cost": 0
+                  }
+                ],
+                "driverName": "DRV8323S",
+                "driverPN": "DRV8323SRTAR",
+                "tNoise": 1000,
+                "minDeadTime": 100,
+                "maxSwitchingFreq": 60
+              },
+              {
+                "type": "VBusSensing",
+                "name": "VBusSensing",
+                "hwVariants": [
+                  {
+                    "type": "VBusSensing",
+                    "signals": {
+                      "VBUS": [
+                        {
+                          "name": "PF0-OSC_IN",
+                          "help": {},
+                          "cost": 0
+                        }
+                      ]
+                    },
+                    "busVoltageDivider": 6.55737705,
+                    "busVoltageDividerR1": 100000,
+                    "busVoltageDividerR2": 18000,
+                    "cost": 0
+                  }
+                ],
+                "busVoltageDivider": 6.55737705
+              }
+            ]
+          }
+        ],
+        "hardwareFamily": "POWER",
+        "id": "drone-esc-1",
+        "compatibility": [
+          "FOC"
+        ],
+        "descVersion": 4,
+        "description": "",
+        "contentVersion": "1.0",
+        "label": "drone-esc-1",
+        "link": ""
+      }
+    ],
+    "inverter": {
+      "descVersion": 4,
+      "contentVersion": "1.0",
+      "hardwareFamily": "INVERTER",
+      "id": "user.drone-esc-1",
+      "label": "drone-esc-1",
+      "description": "",
+      "compatibility": [
+        "FOC"
+      ]
     }
   },
   "checkList": {},
@@ -937,7 +937,7 @@
         "polePairs": "Number.NaN",
         "mmsType": "",
         "rs": "Number.NaN",
-        "ls": "Number.NaN",
+        "ls": 0.006,
         "mmsLd_lq_ratio": "Number.NaN",
         "maxCurrent": "Number.NaN",
         "maxDCVoltage": "Number.NaN",
@@ -954,7 +954,9 @@
         "quadratureEncoder": {
           "pulsesPerMechanicalRevolution": "Number.NaN",
           "hasIndexPin": false
-        }
+        },
+        "nominalCurrent": "Number.NaN",
+        "nominalDCVoltage": "Number.NaN"
       },
       "motor_1": {
         "label": "",
@@ -962,7 +964,7 @@
         "polePairs": "Number.NaN",
         "mmsType": "",
         "rs": "Number.NaN",
-        "ls": "Number.NaN",
+        "ls": 0.006,
         "mmsLd_lq_ratio": "Number.NaN",
         "maxCurrent": "Number.NaN",
         "maxDCVoltage": "Number.NaN",
@@ -979,7 +981,9 @@
         "quadratureEncoder": {
           "pulsesPerMechanicalRevolution": "Number.NaN",
           "hasIndexPin": false
-        }
+        },
+        "nominalCurrent": "Number.NaN",
+        "nominalDCVoltage": "Number.NaN"
       },
       "currentSensing_0": {
         "executionRate": "Number.NaN",
@@ -1019,6 +1023,200 @@
         },
         "ocpData": {
           "enable": false
+        }
+      },
+      "speedSensing_1": {
+        "mainSensorParams": {
+          "speedSensorMode": "",
+          "maxAllowedErrors": "Number.NaN",
+          "sensorParams": {
+            "_tag": "cordic",
+            "sensorlessSpeedFeedback": true,
+            "varianceThreshold": "Number.NaN",
+            "loopAverageSpeedFIFO": "Number.NaN",
+            "observerAverageSpeedFIFO": "Number.NaN",
+            "autoCalculate": true,
+            "g1Observer": "Number.NaN",
+            "g2Observer": "Number.NaN",
+            "bemfTolerance": "Number.NaN",
+            "bemfGain": "Number.NaN",
+            "bemfQualityFactor": "Number.NaN",
+            "maxApplicationAcc": "Number.NaN",
+            "F1": "Number.NaN",
+            "F2": "Number.NaN"
+          }
+        },
+        "auxSensorParams": {
+          "enableAuxSensing": false,
+          "speedSensorMode": "",
+          "maxAllowedErrors": "Number.NaN",
+          "sensorParams": {
+            "_tag": "cordic",
+            "sensorlessSpeedFeedback": true,
+            "varianceThreshold": "Number.NaN",
+            "loopAverageSpeedFIFO": "Number.NaN",
+            "observerAverageSpeedFIFO": "Number.NaN",
+            "autoCalculate": true,
+            "g1Observer": "Number.NaN",
+            "g2Observer": "Number.NaN",
+            "bemfTolerance": "Number.NaN",
+            "bemfGain": "Number.NaN",
+            "bemfQualityFactor": "Number.NaN",
+            "maxApplicationAcc": "Number.NaN",
+            "F1": "Number.NaN",
+            "F2": "Number.NaN"
+          }
+        },
+        "startupParams": {
+          "startupProfile": {
+            "initialElectricalAngle": "Number.NaN",
+            "pts": [
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": 200,
+                "speedTarget": 0,
+                "currVoltTarget": 6
+              },
+              {
+                "duration": 400,
+                "speedTarget": 6000,
+                "currVoltTarget": 6
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              }
+            ],
+            "sensorlessStartingPhase": "Number.NaN",
+            "onTheFlyStartupEnabled": false
+          },
+          "startupExitCond": {
+            "startUpSpeedThresh": 4500,
+            "consecutiveCorrectMeasures": "Number.NaN",
+            "speedBandToleranceLowerLimit": "Number.NaN",
+            "speedBandToleranceUpperLimit": "Number.NaN"
+          },
+          "FOCSwitchOver": {
+            "revupToFocSwitchOverEnabled": true,
+            "focSwitchOverDuration": "Number.NaN"
+          }
+        }
+      },
+      "speedSensing_0": {
+        "mainSensorParams": {
+          "speedSensorMode": "",
+          "maxAllowedErrors": "Number.NaN",
+          "sensorParams": {
+            "_tag": "cordic",
+            "sensorlessSpeedFeedback": true,
+            "varianceThreshold": "Number.NaN",
+            "loopAverageSpeedFIFO": "Number.NaN",
+            "observerAverageSpeedFIFO": "Number.NaN",
+            "autoCalculate": true,
+            "g1Observer": "Number.NaN",
+            "g2Observer": "Number.NaN",
+            "bemfTolerance": "Number.NaN",
+            "bemfGain": "Number.NaN",
+            "bemfQualityFactor": "Number.NaN",
+            "maxApplicationAcc": "Number.NaN",
+            "F1": "Number.NaN",
+            "F2": "Number.NaN"
+          }
+        },
+        "auxSensorParams": {
+          "enableAuxSensing": false,
+          "speedSensorMode": "",
+          "maxAllowedErrors": "Number.NaN",
+          "sensorParams": {
+            "_tag": "cordic",
+            "sensorlessSpeedFeedback": true,
+            "varianceThreshold": "Number.NaN",
+            "loopAverageSpeedFIFO": "Number.NaN",
+            "observerAverageSpeedFIFO": "Number.NaN",
+            "autoCalculate": true,
+            "g1Observer": "Number.NaN",
+            "g2Observer": "Number.NaN",
+            "bemfTolerance": "Number.NaN",
+            "bemfGain": "Number.NaN",
+            "bemfQualityFactor": "Number.NaN",
+            "maxApplicationAcc": "Number.NaN",
+            "F1": "Number.NaN",
+            "F2": "Number.NaN"
+          }
+        },
+        "startupParams": {
+          "startupProfile": {
+            "initialElectricalAngle": "Number.NaN",
+            "pts": [
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": 200,
+                "speedTarget": 0,
+                "currVoltTarget": 6
+              },
+              {
+                "duration": 400,
+                "speedTarget": 6000,
+                "currVoltTarget": 6
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              },
+              {
+                "duration": "Number.NaN",
+                "speedTarget": "Number.NaN",
+                "currVoltTarget": "Number.NaN"
+              }
+            ],
+            "sensorlessStartingPhase": "Number.NaN",
+            "onTheFlyStartupEnabled": false
+          },
+          "startupExitCond": {
+            "startUpSpeedThresh": 4500,
+            "consecutiveCorrectMeasures": "Number.NaN",
+            "speedBandToleranceLowerLimit": "Number.NaN",
+            "speedBandToleranceUpperLimit": "Number.NaN"
+          },
+          "FOCSwitchOver": {
+            "revupToFocSwitchOverEnabled": true,
+            "focSwitchOverDuration": "Number.NaN"
+          }
         }
       }
     }

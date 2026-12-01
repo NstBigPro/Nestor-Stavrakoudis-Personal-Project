@@ -1,4 +1,4 @@
-/*
+	/*
 ******************************************************************************
 **
 
@@ -241,7 +241,15 @@ SECTIONS
     . = ALIGN(8);
   } >DTCMRAM
 
-
+  /* DMA Buffers */
+  .dma_buffer (NOLOAD) :
+  {
+    . = ALIGN(32);
+    *(.dma_buffer)
+    *(.dma_buffer*)
+    . = ALIGN(32);
+  } >RAM
+    
 
   /* Remove information from the standard libraries */
   /DISCARD/ :
